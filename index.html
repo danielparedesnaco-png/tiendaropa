@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17251f" />
+  <meta name="description" content="Descubre prendas para cada ocasión y encuentra tu estilo con nuestro recomendador inteligente." />
+  <title>Punto Moda | Encuentra tu estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">NUEVA COLECCIÓN · Estilo para todos los días</div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Punto Moda, inicio">
+      <span class="brand-mark">P.</span>
+      <span>PUNTO <b>MODA</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Colección</a>
+      <a href="#recomendador">Encuentra tu estilo</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <button class="cart-trigger" id="openCart" aria-label="Abrir carrito">
+      <span class="bag-icon">▱</span><span>Bolsa</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">VISTE A TU MANERA</p>
+        <h1>Tu estilo.<br /><em>Tus reglas.</em></h1>
+        <p class="hero-description">Prendas versátiles, detalles que hacen la diferencia y opciones pensadas para acompañarte en cada momento.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#catalogo">Explorar colección <span>↗</span></a>
+          <a class="text-link" href="#recomendador">Necesito una recomendación</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> MODA QUE VA CONTIGO</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt="Personas disfrutando de una jornada de compras y moda" />
+        <div class="hero-sticker"><span>LOOK</span><strong>GOOD</strong><small>FEEL GOOD</small></div>
+        <div class="hero-caption">COLECCIÓN<br /><b>2026</b></div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Beneficios de la tienda">
+      <div><span class="benefit-icon">✳</span><span><b>Estilo para ti</b><small>Opciones para cada ocasión</small></span></div>
+      <div><span class="benefit-icon">◇</span><span><b>Compra sencilla</b><small>Explora y elige fácilmente</small></span></div>
+      <div><span class="benefit-icon">♡</span><span><b>Prendas seleccionadas</b><small>Comodidad y personalidad</small></span></div>
+    </section>
+
+    <section class="catalog-section section-wrap" id="catalogo">
+      <div class="section-heading">
+        <div><p class="eyebrow">SELECCIÓN PUNTO MODA</p><h2>Lo que te <em>queda bien.</em></h2></div>
+        <p>Descubre prendas que combinan contigo.<br />Encuentra tu próximo look favorito.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por categoría">
+          <button class="filter-chip active" data-category="Todos">Todo</button>
+          <button class="filter-chip" data-category="Polos">Polos</button>
+          <button class="filter-chip" data-category="Camisas">Camisas</button>
+          <button class="filter-chip" data-category="Pantalones">Pantalones</button>
+          <button class="filter-chip" data-category="Abrigos">Abrigos</button>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar prendas..." aria-label="Buscar prendas" /></label>
+          <select id="sortSelect" aria-label="Ordenar productos">
+            <option value="featured">Destacados</option>
+            <option value="low">Menor precio</option>
+            <option value="high">Mayor precio</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="catalog-footnote">Precios referenciales en soles peruanos (S/). Las imágenes son ilustrativas.</p>
+    </section>
+
+    <section class="recommend-section" id="recomendador">
+      <div class="recommend-intro">
+        <p class="eyebrow">RECOMENDADOR INTELIGENTE</p>
+        <h2>¿No sabes qué<br /><em>elegir?</em></h2>
+        <p>Responde tres preguntas y nuestro árbol de decisiones te mostrará prendas que se ajustan a tus preferencias.</p>
+        <div class="tree-visual" aria-hidden="true">
+          <div class="tree-node root">¿Qué buscas?</div>
+          <div class="tree-branches"><span></span><span></span><span></span></div>
+          <div class="tree-options"><i>Casual</i><i>Elegante</i><i>Deportivo</i></div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-topline"><span>ASESOR DE ESTILO</span><span>01 — 03</span></div>
+        <h3>Encuentra prendas para ti</h3>
+        <p class="quiz-subtitle">Personaliza tu búsqueda con estas opciones.</p>
+        <form id="recommendForm">
+          <div class="form-field">
+            <label for="styleChoice">1. ¿Qué estilo prefieres?</label>
+            <select id="styleChoice" required>
+              <option value="casual">Casual y cómodo</option>
+              <option value="elegante">Elegante y formal</option>
+              <option value="deportivo">Deportivo y activo</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="budgetChoice">2. ¿Cuál es tu presupuesto?</label>
+            <select id="budgetChoice" required>
+              <option value="60">Hasta S/ 60</option>
+              <option value="120" selected>De S/ 61 a S/ 120</option>
+              <option value="200">Más de S/ 120</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sizeChoice">3. ¿Qué talla necesitas?</label>
+            <select id="sizeChoice" required>
+              <option value="S">S — Pequeña</option>
+              <option value="M" selected>M — Mediana</option>
+              <option value="L">L — Grande</option>
+              <option value="XL">XL — Extra grande</option>
+            </select>
+          </div>
+          <button class="button button-dark full-button" type="submit">Ver mis recomendaciones <span>→</span></button>
+        </form>
+        <div class="decision-result" id="decisionResult" hidden aria-live="polite">
+          <div class="result-heading"><span>✦</span><div><b>Tu selección está lista</b><small id="resultMessage"></small></div></div>
+          <div class="recommend-grid" id="recommendGrid"></div>
+          <button class="reset-quiz" id="resetQuiz" type="button">Volver a responder</button>
+        </div>
+        <p class="privacy-note">Tu selección se procesa en esta página; no almacenamos tus respuestas.</p>
+      </div>
+    </section>
+
+    <section class="manifesto section-wrap" id="nosotros">
+      <div class="manifesto-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Inspiración de moda urbana" loading="lazy" /></div>
+      <div class="manifesto-copy"><p class="eyebrow">MÁS QUE TENDENCIAS</p><h2>La confianza<br />también se <em>viste.</em></h2><p>En Punto Moda creemos que vestir bien empieza por sentirte bien. Por eso reunimos prendas para distintos estilos, momentos y presupuestos.</p><a class="text-link dark-link" href="#catalogo">Conoce la colección <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">P.</span><span>PUNTO <b>MODA</b></span></a>
+    <p>Encuentra tu estilo. Hazlo tuyo.</p>
+    <span class="footer-copy">© 2026 Punto Moda · Proyecto demostrativo</span>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart-header"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Tu bolsa <span id="cartTitleCount">(0)</span></h2></div><button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>▱</span><b>Tu bolsa está vacía</b><p>Agrega algunas prendas para verlas aquí.</p><button class="button button-outline" id="continueShopping">Seguir explorando</button></div>
+    <div class="cart-summary" id="cartSummary" hidden><div><span>Subtotal</span><b id="cartSubtotal">S/ 0.00</b></div><small>En esta demostración no se realiza ningún cobro.</small><button class="button button-dark full-button" id="checkoutButton">Finalizar pedido <span>→</span></button></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
